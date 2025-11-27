@@ -1,0 +1,39 @@
+{
+  "name": "chatbot-backend",
+  "version": "1.0.0",
+  "description": "AI-powered real-time chatbot backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "sequelize-cli db:migrate",
+    "seed": "sequelize-cli db:seed:all",
+    "seed:admin": "node scripts/seed-admin.js",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "keywords": ["chatbot", "socket.io", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sequelize": "^6.35.0",
+    "pg": "^8.11.3",
+    "pg-hstore": "^2.3.4",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "socket.io": "^4.6.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1",
+    "winston": "^3.11.0",
+    "openai": "^4.20.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.1",
+    "sequelize-cli": "^6.6.2"
+  }
+}
+
