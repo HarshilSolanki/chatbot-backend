@@ -2,13 +2,14 @@ import OpenAI from 'openai';
 import logger from '../config/logger.js';
 import Message from '../models/Message.js';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const groq = new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: 'https://api.groq.com/openai/v1',
 });
 
 export const generateAIReply = async (sessionId, latestUserMessage) => {
-  if (!process.env.OPENAI_API_KEY) {
-    logger.warn('OpenAI API key not configured');
+  if (!process.env.GROQ_API_KEY) {
+    logger.warn('Groq API key not configured');
     return null;
   }
 
@@ -36,11 +37,14 @@ export const generateAIReply = async (sessionId, latestUserMessage) => {
       ...conversationHistory,
     ];
 
-    const completion = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
+    const completion = await groq.chat.completions.create({
+      model: 'meta-llama/llama-4-scout-17b-16e-instruct',
       messages,
-      temperature: 0.7,
-      max_tokens: 200,
+      temperature: 1,
+      max_tokens: 1024,
+      top_p: 1,
+      stream: false,
+      stop: null,
     });
 
     const aiResponse = completion.choices[0]?.message?.content?.trim();

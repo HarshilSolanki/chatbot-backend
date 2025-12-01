@@ -8,7 +8,7 @@ A Node.js backend server for a real-time AI-powered chatbot system with Socket.I
 - **RESTful API**: Express.js endpoints for session and message management
 - **Database Persistence**: PostgreSQL with Sequelize ORM
 - **JWT Authentication**: Secure admin authentication
-- **AI Integration**: Optional OpenAI GPT-3.5-turbo responses
+- **AI Integration**: Optional Groq AI responses
 - **Winston Logging**: Comprehensive logging system
 - **Session Management**: Persistent chat sessions with unique sessionIds
 
@@ -22,7 +22,7 @@ A Node.js backend server for a real-time AI-powered chatbot system with Socket.I
 - **Authentication**: JWT (jsonwebtoken)
 - **Security**: Helmet, CORS
 - **Logging**: Winston
-- **AI**: OpenAI API
+- **AI**: Groq API
 
 ## 🛠️ Installation
 
@@ -54,7 +54,7 @@ Create a `.env` file in the `backend/` directory:
 PORT=3000
 DB_URL=postgresql://user:password@localhost:5432/chatbot_db
 JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-OPENAI_API_KEY=your-openai-api-key-here
+GROQ_API_KEY=your-groq-api-key-here
 FRONTEND_ORIGIN=http://localhost:5173
 NODE_ENV=development
 LOG_LEVEL=info
@@ -132,7 +132,7 @@ backend/
 ├── seeders/                 # Database seeders
 │   └── 001-default-admin.js
 ├── services/
-│   └── aiService.js         # OpenAI integration
+│   └── aiService.js         # Groq AI integration
 ├── server.js                # Express + Socket.IO server
 ├── package.json
 └── .env                     # Environment variables (create this)
@@ -351,14 +351,14 @@ socket.on('server:error', (data) => {
 
 ## 🤖 AI Integration
 
-The backend supports optional AI responses using OpenAI's GPT-3.5-turbo model.
+The backend supports optional AI responses using Groq's API with the Llama model.
 
 ### Setup
 
-1. Get an OpenAI API key from [OpenAI Platform](https://platform.openai.com/)
+1. Get a Groq API key from [Groq Console](https://console.groq.com/)
 2. Add it to your `.env` file:
    ```env
-   OPENAI_API_KEY=sk-your-api-key-here
+   GROQ_API_KEY=your-groq-api-key-here
    ```
 
 ### Usage
@@ -371,7 +371,7 @@ The backend supports optional AI responses using OpenAI's GPT-3.5-turbo model.
 
 2. When a user sends a message, the AI will automatically generate a response if:
    - `aiEnabled` is `true` for the session
-   - `OPENAI_API_KEY` is set in environment variables
+   - `GROQ_API_KEY` is set in environment variables
 
 3. AI responses are saved with `sender: 'ai'` and broadcasted via Socket.IO
 
@@ -436,8 +436,8 @@ npm run format     # Format code with Prettier
 
 ### AI Not Responding
 
-- Verify `OPENAI_API_KEY` is set in `.env`
-- Check backend logs for OpenAI API errors
+- Verify `GROQ_API_KEY` is set in `.env`
+- Check backend logs for Groq API errors
 - Ensure AI is enabled for the session
 
 ### Port Already in Use
